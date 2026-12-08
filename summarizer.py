@@ -1,7 +1,19 @@
-import ollama
 
+import os
+from dotenv import load_dotenv
+from groq import Groq
+
+load_dotenv()
 
 def summarize_text(text, length, style):
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise ValueError(
+            "GROQ_API_KEY is missing. Check your environment settings."
+        )
+
+    client = Groq(api_key=api_key)
 
     prompt = f"""
     Summarize the following text.
@@ -16,10 +28,13 @@ def summarize_text(text, length, style):
     {text}
     """
 
-    response = ollama.chat(
-        model="gemma2:2b", messages=[{"role": "user", "content": prompt}]
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-20b",
+        messages=[
+            {"role": "user", "content": prompt}
+        ]
     )
 
-    summary = response["message"]["content"]
+    summary = response.choices[0].message.content
 
     return summary
