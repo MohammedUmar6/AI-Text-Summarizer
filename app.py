@@ -1,4 +1,14 @@
+
+import os
+import shutil
 import streamlit as st
+
+# Load Groq API key from Streamlit Cloud Secrets
+try:
+    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+except Exception:
+    pass
+
 from summarizer import summarize_text
 from pypdf import PdfReader
 
@@ -8,8 +18,15 @@ import io
 
 from PIL import Image
 
-# Tesseract configuration
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+# Tesseract configuration for local Windows and cloud Linux
+if os.name == "nt":
+    pytesseract.pytesseract.tesseract_cmd = (
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    )
+else:
+    pytesseract.pytesseract.tesseract_cmd = (
+        shutil.which("tesseract") or "tesseract"
+    )
 
 
 # Page configuration
