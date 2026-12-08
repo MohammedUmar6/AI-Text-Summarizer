@@ -1,0 +1,8 @@
+
+streamlit
+pypdf
+pytesseract
+pymupdf
+pillow
+groq
+python-dotenv
