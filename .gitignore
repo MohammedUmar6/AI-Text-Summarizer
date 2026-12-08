@@ -1,4 +1,13 @@
+# Environment
 .env
 venv/
 __pycache__/
 *.pyc
+
+# Testing files
+sample_scanned_document.pdf
+test_ocr.py
+test_ollama.py
+
+# VS Code settings
+.vscode/
